@@ -183,6 +183,13 @@
       "dependencies": {},
       "url": "https://packages.unity.com"
     },
+    "com.unity.nuget.newtonsoft-json": {
+      "version": "3.2.2",
+      "depth": 1,
+      "source": "registry",
+      "dependencies": {},
+      "url": "https://packages.unity.com"
+    },
     "com.unity.render-pipelines.core": {
       "version": "17.4.0",
       "depth": 1,
@@ -280,6 +287,18 @@
         "com.unity.modules.jsonserialize": "1.0.0"
       },
       "url": "https://packages.unity.com"
+    },
+    "com.zloybest.unitymcp": {
+      "version": "https://github.com/zloybest/UnityMCP.git#v0.23.0",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.inputsystem": "1.18.0",
+        "com.unity.nuget.newtonsoft-json": "3.2.2",
+        "com.unity.test-framework": "1.6.0",
+        "com.unity.ugui": "2.0.0"
+      },
+      "hash": "4a04034ab5987a549bcc8f5f42ed41c02e4ff7b8"
     },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
