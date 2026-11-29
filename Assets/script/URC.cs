@@ -14,7 +14,7 @@ public class URC : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Debug.Log(RoomCheek);
+        //Debug.Log(RoomCheek);
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
