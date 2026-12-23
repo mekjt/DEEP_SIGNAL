@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2723842404985360762}
-  - component: {fileID: 2644997203085055387}
   - component: {fileID: 867006108109143564}
   m_Layer: 0
   m_Name: UTD
@@ -33,18 +32,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8443770561750101458}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2644997203085055387
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3803757261369793375}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 22796387ca99e9a42abbd97d4b64b288, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teleportation_device_detected
 --- !u!61 &867006108109143564
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -103,8 +90,6 @@ GameObject:
   - component: {fileID: 3519393292956603187}
   - component: {fileID: 3197467963245438223}
   - component: {fileID: 8835866421925757529}
-  - component: {fileID: 1198235329915253865}
-  - component: {fileID: 2060916467466730587}
   m_Layer: 0
   m_Name: User
   m_TagString: Untagged
@@ -248,7 +233,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -260,36 +245,3 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &1198235329915253865
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7913948975985524234}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25693c782bb62f84fb69ca733001d05b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::User_move
-  MoveSpeed: 5
---- !u!114 &2060916467466730587
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7913948975985524234}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d4442127a7f60c843967ddb297a1f420, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::P_D_C
-  Pd1: {fileID: 0}
-  Pd2: {fileID: 0}
-  user: {fileID: 7913948975985524234}
-  Upc: 0
-
-
-
-

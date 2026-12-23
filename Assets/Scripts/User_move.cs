@@ -1,10 +1,10 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class User_move : MonoBehaviour
 {
     [SerializeField] private GameObject User;
-    [SerializeField] private float MoveSpeed = 5f;
+    [SerializeField] private float MoveSpeed = 5f; 
     private Rigidbody2D Urb;
     private BoxCollider2D Bx2D;
 
