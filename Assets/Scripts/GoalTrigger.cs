@@ -8,19 +8,42 @@ public class GoalTrigger : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (IsTriggered) return;
-        if (other.gameObject.name != "User") return;
+        CheckGoal(other);
+    }
 
-        PlayerMovecs player = other.GetComponent<PlayerMovecs>();
-        if (player == null)
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        // The relay may be solved while the player is already inside the goal.
+        if (NextMapIndex == 4) CheckGoal(other);
+    }
+
+    private void CheckGoal(Collider2D other)
+    {
+        if (IsTriggered || other.gameObject.name != "User") return;
+        var player = other.GetComponent<PlayerMovecs>();
+        if (!player) return;
+
+        if (NextMapIndex == 4)
         {
-            Debug.LogError("PlayerMovecs를 찾을 수 없습니다.");
+            var puzzle = transform.root.GetComponentInChildren<LevelThreeLaserPuzzle>(true);
+            if (puzzle && puzzle.IsSolved && Manager && Manager.MoveToEnd())
+            {
+                puzzle.TryComplete();
+                IsTriggered = true;
+                GameAudio.PlayDoorOpen();
+            }
             return;
         }
 
+        if (!Manager) return;
+        if (!Manager.MoveToMap(NextMapIndex - 1)) return;
         IsTriggered = true;
-        Debug.Log("플레이어가 골대에 진입했습니다.");
         player.NextMap(NextMapIndex);
-        Manager.MoveToMap(NextMapIndex - 1);
+        GameAudio.PlayDoorOpen();
+    }
+
+    public void ResetGoal()
+    {
+        IsTriggered = false;
     }
 }

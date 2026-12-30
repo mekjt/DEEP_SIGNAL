@@ -11171,7 +11171,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_FirstSelected: {fileID: 1145}
+  m_FirstSelected: {fileID: 0}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
 --- !u!114 &1709
@@ -11939,8 +11939,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967275
-  m_fontColor: {r: 0.92, g: 1, b: 1, a: 1}
+    rgba: 4294433699
+  m_fontColor: {r: 0.64, g: 0.86, b: 0.97, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -14372,7 +14372,7 @@ MonoBehaviour:
   settingsPanel: {fileID: 1181}
   creditsPanel: {fileID: 1223}
   gameplaySceneName: Room
-  defaultSelected: {fileID: 1145}
+  defaultSelected: {fileID: 0}
   panelFadeInDuration: 0.18
   panelFadeOutDuration: 0.12
   panelStartScale: 0.985
@@ -19148,7 +19148,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.035, g: 0.34, b: 0.45, a: 0.96}
+  m_Color: {r: 0.028, g: 0.085, b: 0.13, a: 0.86}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -19178,7 +19178,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.2, g: 0.85, b: 1, a: 0.9}
+  m_Color: {r: 0.2, g: 0.85, b: 1, a: 0.45}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -19268,16 +19268,16 @@ MonoBehaviour:
   glowGroup: {fileID: 1702}
   selectOnPointerEnter: 1
   wrapNavigationAround: 1
-  normalBackground: {r: 0.035, g: 0.34, b: 0.45, a: 0.96}
-  hoverBackground: {r: 0.06, g: 0.58, b: 0.72, a: 1}
-  pressedBackground: {r: 0.3, g: 0.88, b: 1, a: 1}
-  normalLabel: {r: 0.92, g: 1, b: 1, a: 1}
+  normalBackground: {r: 0.028, g: 0.085, b: 0.13, a: 0.86}
+  hoverBackground: {r: 0.05, g: 0.26, b: 0.36, a: 0.96}
+  pressedBackground: {r: 0.16, g: 0.55, b: 0.68, a: 1}
+  normalLabel: {r: 0.64, g: 0.86, b: 0.97, a: 1}
   hoverLabel: {r: 1, g: 1, b: 1, a: 1}
-  glowNormalAlpha: 0.38
-  glowHoverAlpha: 1
+  glowNormalAlpha: 0
+  glowHoverAlpha: 0.5
   glowScaleNormal: 1
-  glowScaleHover: 1.12
-  glowPulseAmount: 0.12
+  glowScaleHover: 1.06
+  glowPulseAmount: 0.05
   glowPulseSpeed: 3.2
   scaleNormal: 1
   scaleHover: 1.04
@@ -19511,7 +19511,7 @@ MonoBehaviour:
   pressedBackground: {r: 0.16, g: 0.55, b: 0.68, a: 1}
   normalLabel: {r: 0.64, g: 0.86, b: 0.97, a: 1}
   hoverLabel: {r: 1, g: 1, b: 1, a: 1}
-  glowNormalAlpha: 0.08
+  glowNormalAlpha: 0
   glowHoverAlpha: 0.5
   glowScaleNormal: 1
   glowScaleHover: 1.06
@@ -19749,7 +19749,7 @@ MonoBehaviour:
   pressedBackground: {r: 0.16, g: 0.55, b: 0.68, a: 1}
   normalLabel: {r: 0.64, g: 0.86, b: 0.97, a: 1}
   hoverLabel: {r: 1, g: 1, b: 1, a: 1}
-  glowNormalAlpha: 0.08
+  glowNormalAlpha: 0
   glowHoverAlpha: 0.5
   glowScaleNormal: 1
   glowScaleHover: 1.06
@@ -19987,7 +19987,7 @@ MonoBehaviour:
   pressedBackground: {r: 0.16, g: 0.55, b: 0.68, a: 1}
   normalLabel: {r: 0.64, g: 0.86, b: 0.97, a: 1}
   hoverLabel: {r: 1, g: 1, b: 1, a: 1}
-  glowNormalAlpha: 0.08
+  glowNormalAlpha: 0
   glowHoverAlpha: 0.5
   glowScaleNormal: 1
   glowScaleHover: 1.06

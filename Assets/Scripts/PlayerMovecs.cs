@@ -41,10 +41,6 @@ public class PlayerMovecs : MonoBehaviour
             float rate = (inputDir != Vector2.zero) ? Acceleration : Deceleration;
             Rb2D.linearVelocity = Vector2.MoveTowards(Rb2D.linearVelocity, targetVelocity, rate * Time.deltaTime);
             return;
-            if(MapIndex == 4)
-            {
-                MapIndex =  MapIndex - 1;
-            }
         }
 
         // 그 외 맵: 횡스크롤 이동 + 점프

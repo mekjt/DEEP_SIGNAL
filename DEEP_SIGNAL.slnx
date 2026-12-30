@@ -1,3 +1,5 @@
 ﻿<Solution>
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="DeepSignalPlayModeTests.csproj" />
+  <Project Path="DeepSignalEditModeTests.csproj" />
 </Solution>

@@ -11,11 +11,15 @@ public class PlayerManager : MonoBehaviour
     {
         if (Instance != null && Instance != this)
         {
-            Destroy(transform.root.gameObject);
+            Destroy(gameObject);
             return;
         }
 
         Instance = this;
-        DontDestroyOnLoad(transform.root.gameObject);
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
     }
 }

@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -87,17 +88,16 @@ namespace DeepSignal.Menu
             ResetRect(_creditsRect, _creditsBasePosition);
 
             _currentPanel = mainMenuPanel;
+            GameAudio.ApplySavedVolume();
+            SetupCheckpointUI();
             ApplyResponsiveLayout(GetCanvasSize());
         }
 
         private void Start()
         {
-            if (EventSystem.current != null
-                && EventSystem.current.currentSelectedGameObject == null
-                && defaultSelected != null)
-            {
-                EventSystem.current.SetSelectedGameObject(defaultSelected);
-            }
+            // Keep selection empty on start so only the button the player actively chooses glows.
+            if (EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject(null);
         }
 
         private void Update()
@@ -217,7 +217,73 @@ namespace DeepSignal.Menu
         // Button handlers
         // ---------------------------------------------------------------
 
+        private void SetupCheckpointUI()
+        {
+            if (mainMenuPanel == null || !GameProgress.HasCheckpoint) return;
+
+            Transform play = mainMenuPanel.transform.Find("PlayButton");
+            if (play == null) return;
+
+            var playLabel = play.Find("Label") != null ? play.Find("Label").GetComponent<TMP_Text>() : null;
+            if (playLabel != null)
+            {
+                playLabel.text = GameProgress.IsCompleted ? "PLAY AGAIN" :
+                    "CONTINUE // MAP " + (GameProgress.GetSavedMap() + 1).ToString();
+            }
+
+            // Clone the existing styled button so NEW GAME matches the menu's visual design.
+            GameObject newGame = Instantiate(play.gameObject, play.parent);
+            newGame.name = "NewGameButton";
+            var newButton = newGame.GetComponent<Button>();
+            if (newButton != null)
+            {
+                newButton.onClick.RemoveAllListeners();
+                newButton.onClick.AddListener(NewGame);
+            }
+
+            var newLabel = newGame.transform.Find("Label") != null
+                ? newGame.transform.Find("Label").GetComponent<TMP_Text>() : null;
+            if (newLabel != null) newLabel.text = "NEW GAME";
+            var newIndex = newGame.transform.Find("Index") != null
+                ? newGame.transform.Find("Index").GetComponent<TMP_Text>() : null;
+            if (newIndex != null) newIndex.text = "02";
+
+            var newRect = newGame.transform as RectTransform;
+            if (newRect != null) newRect.anchoredPosition = new Vector2(0f, -62f);
+
+            string[] shifted = { "SettingsButton", "CreditsButton", "QuitButton" };
+            for (int i = 0; i < shifted.Length; i++)
+            {
+                Transform item = mainMenuPanel.transform.Find(shifted[i]);
+                if (item == null) continue;
+                var rect = item as RectTransform;
+                // Buttons are top-anchored inside the panel, so insert NEW GAME by moving
+                // the existing ones down (negative Y) rather than up.
+                if (rect != null) rect.anchoredPosition += new Vector2(0f, -62f);
+                var index = item.Find("Index") != null ? item.Find("Index").GetComponent<TMP_Text>() : null;
+                if (index != null) index.text = (i + 3).ToString("00");
+            }
+
+            var panelRect = mainMenuPanel.transform as RectTransform;
+            if (panelRect != null) panelRect.sizeDelta += new Vector2(0f, 62f);
+            _mainDesignHeight = panelRect != null ? panelRect.sizeDelta.y : _mainDesignHeight;
+        }
+
         public void PlayGame()
+        {
+            GameAudio.PlayUiClick();
+            if (GameProgress.IsCompleted) GameProgress.Clear();
+            StartGameplay();
+        }
+
+        public void NewGame()
+        {
+            GameAudio.PlayUiClick();
+            GameProgress.Clear();
+            StartGameplay();
+        }
+
+        private void StartGameplay()
         {
             if (_isLoading) return;
 
@@ -398,19 +464,9 @@ namespace DeepSignal.Menu
 
         private void SelectFirst(GameObject panel)
         {
-            if (EventSystem.current == null || panel == null) return;
-
-            if (panel == mainMenuPanel && defaultSelected != null)
-            {
-                EventSystem.current.SetSelectedGameObject(defaultSelected);
-                return;
-            }
-
-            Selectable first = panel.GetComponentInChildren<Selectable>();
-            if (first != null && first.IsActive() && first.IsInteractable())
-            {
-                EventSystem.current.SetSelectedGameObject(first.gameObject);
-            }
+            // Clear selection on panel switches too; nothing should glow until the player picks a button.
+            if (EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject(null);
         }
 
         private CanvasGroup GetGroup(GameObject panel)

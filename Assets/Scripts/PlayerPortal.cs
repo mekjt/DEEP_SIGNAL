@@ -58,6 +58,7 @@ public class PlayerPortal : MonoBehaviour
         {
             CanTeleport = false;
             transform.position = Manager.GetPortalPosition(CurrentPortal.SetIndex, CurrentPortal.DestinationIndex);
+            GameAudio.PlayPortal();
             Destroy(PortalUser.gameObject);
             PortalUser = null;
             Triggers.SetTriggerState(0, false);
